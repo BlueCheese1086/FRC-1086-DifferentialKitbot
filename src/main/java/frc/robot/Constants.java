@@ -1,45 +1,36 @@
-// Copyright 2021-2025 FRC 6328
-// http://github.com/Mechanical-Advantage
-//
-// This program is free software; you can redistribute it and/or
-// modify it under the terms of the GNU General Public License
-// version 3 as published by the Free Software Foundation or
-// available in the root directory of this project.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-// GNU General Public License for more details.
+// Copyright (c) FIRST and other WPILib contributors.
+// Open Source Software; you can modify and/or share it under the terms of
+// the WPILib BSD license file in the root directory of this project.
 
 package frc.robot;
 
-import org.littletonrobotics.junction.AutoLogOutput;
+import edu.wpi.first.math.util.Units;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.RobotBase;
-
-/**
- * This class defines the runtime mode used by AdvantageKit. The mode is always "real" when running
- * on a roboRIO. Change the value of "simMode" to switch between "sim" (physics sim) and "replay"
- * (log replay from a file).
- */
 public final class Constants {
-  public static final Mode simMode = Mode.SIM;
-  @AutoLogOutput( key="/Robot/Current Mode")
-  public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
+  public static final boolean tuningMode = true;
 
-  public static final boolean useEstimated = false;
-  public static final Pose2d initialPose = new Pose2d(1.5, 1.5, Rotation2d.kZero);
+  public static class OperatorConstants {
+    public static final int kDriverControllerPort = 0;
+  }
 
-  public static enum Mode {
-    /** Running on a real robot. */
-    REAL,
+  public static class TowerConstants {
+    public static final int motorCurrentLimit = 60;
 
-    /** Running a physics simulator. */
-    SIM,
+    public static final double rollerVelocityRPM = 1000.0;
 
-    /** Replaying from a log file. */
-    REPLAY
+    public static final double kV = 1.0;
+    public static final double kA = 1.0;
+    public static final double kP = 1.0;
+    public static final double kI = 0.0;
+    public static final double kD = 0.0;
+  }
+
+  public static class DriveConstants{
+    public static final double gearing = 0;
+    public static final double maxRPM = 0;
+
+    public static final double m_RobotWidth = Units.inchesToMeters(26.5);
+
+    public static final double maxSpeed = 0;
   }
 }

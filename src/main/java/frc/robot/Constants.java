@@ -8,15 +8,14 @@ import edu.wpi.first.math.util.Units;
 
 public final class Constants {
   public static final boolean tuningMode = true;
+  public static final int motorCurrentLimit = 60;
 
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
 
-  public static class TowerConstants {
-    public static final int motorCurrentLimit = 60;
-
-    public static final double rollerVelocityRPM = 1000.0;
+  public static class ShooterConstants {
+    public static final double velocityRPM = 1000.0;
 
     public static final double kV = 1.0;
     public static final double kA = 1.0;

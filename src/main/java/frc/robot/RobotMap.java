@@ -13,8 +13,11 @@ public class RobotMap {
         public static final int backLeft = 4;
     }
 
-    public static class Tower {
-        public static final int roller = 1;
-        public static final int indexer = 2;
+    public static class Indexer {
+        public static final int motor = 1;
+    }
+
+    public static class Shooter {
+        public static final int motor = 2;
     }
 }

@@ -5,32 +5,36 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.Constants.TowerConstants;
-import frc.robot.subsystems.tower.TowerIOSparkMax;
+import frc.robot.Constants.ShooterConstants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveIOTalonSRX;
-import frc.robot.subsystems.tower.Tower;
+import frc.robot.subsystems.indexer.Indexer;
+import frc.robot.subsystems.indexer.IndexerIOSparkMax;
+import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.shooter.ShooterIOSparkMax;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 public class RobotContainer {
   private final CommandXboxController controller;
   
-  private final Tower tower;
   private final Drive drive;
+  private final Indexer indexer;
+  private final Shooter shooter;
 
   public RobotContainer() {
     controller = new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
-    tower = new Tower(new TowerIOSparkMax());
+    indexer = new Indexer(new IndexerIOSparkMax());
+    shooter = new Shooter(new ShooterIOSparkMax());
     drive = new Drive(new DriveIOTalonSRX());
 
     configureBindings();
   }
 
   private void configureBindings() {
-    controller.leftTrigger().whileTrue(tower.setRollerVelocity(TowerConstants.rollerVelocityRPM).alongWith(tower.setIndexerVolts(1.0)));
-    controller.rightTrigger().whileTrue(tower.setRollerVelocity(TowerConstants.rollerVelocityRPM));
+    controller.leftTrigger().whileTrue(shooter.setVelocity(ShooterConstants.velocityRPM).alongWith(indexer.setVolts(1.0)));
+    controller.rightTrigger().whileTrue(shooter.setVelocity(ShooterConstants.velocityRPM));
 
     drive.arcadeDrive(controller.getLeftX(), controller.getLeftY());
   }
